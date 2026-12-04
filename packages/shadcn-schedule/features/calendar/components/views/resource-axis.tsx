@@ -26,8 +26,6 @@ import type {
   VerticalColumnSpec,
 } from "@/types/index";
 
-export { RESOURCE_ROW_LABEL_WIDTH };
-
 /**
  * Width contract of one resource cell: header cells and body columns must
  * use the same utilities or the axis misaligns.

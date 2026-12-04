@@ -7,6 +7,12 @@
     "packages/shadcn-schedule/tsdown.config.ts",
     "scripts/**/*.{ts,tsx}"
   ],
+  "ignoreExports": [
+    {
+      "file": "packages/shadcn-schedule/components/ui/**",
+      "exports": ["*"]
+    }
+  ],
   "ignorePatterns": ["**/.agents/**"],
   "ignoreDependencies": [
     "@shadcn/lint",

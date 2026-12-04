@@ -7,9 +7,9 @@ import { hasText } from "@/lib/guards";
 export const RESOURCE_ROW_LABEL_WIDTH =
   "w-[var(--schedule-resource-width,9rem)] min-w-[var(--schedule-resource-width,9rem)] sm:w-[var(--schedule-resource-width,12rem)] sm:min-w-[var(--schedule-resource-width,12rem)] shrink-0";
 
-export const WIDTH_CLASS_REGEX = /(?:^|\s)(?:[a-z0-9_-]+:)?(?:w|min-w|max-w)-/u;
+const WIDTH_CLASS_REGEX = /(?:^|\s)(?:[a-z0-9_-]+:)?(?:w|min-w|max-w)-/u;
 
-export const WIDTH_TOKEN_REGEX = /^(?:[a-z0-9_-]+:)?(?:w|min-w|max-w)-/u;
+const WIDTH_TOKEN_REGEX = /^(?:[a-z0-9_-]+:)?(?:w|min-w|max-w)-/u;
 
 export const hasWidthClass = (className?: string): boolean =>
   hasText(className) && WIDTH_CLASS_REGEX.test(className);
