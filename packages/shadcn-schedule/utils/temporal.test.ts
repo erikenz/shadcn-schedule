@@ -52,6 +52,14 @@ describe("temporal utils", () => {
     expect(toZonedDateTime(z)).toBe(z);
   });
 
+  it("passes ZonedDateTimes from another Temporal implementation through", () => {
+    const z = Temporal.ZonedDateTime.from("2025-01-06T09:00:00[UTC]");
+    // A real ZonedDateTime whose `instanceof` check fails, like a value built
+    // by a consumer's second temporal-polyfill copy or by native Temporal.
+    const foreign = new Proxy(z, { getPrototypeOf: () => null });
+    expect(toZonedDateTime(foreign)).toBe(foreign);
+  });
+
   it("formats numeric date tokens", () => {
     const z = toZonedDateTime("2025-01-06T09:05:00Z");
     expect(format(z, "YYYY-MM-DD")).toBe("2025-01-06");

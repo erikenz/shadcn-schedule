@@ -132,16 +132,6 @@ export interface CalendarApi<TMeta = unknown> {
   readonly view: CalendarView;
 }
 
-export const useCalendarStore = <TMeta = unknown>(): CalendarStore<TMeta> => {
-  const store = useContext(CalendarStoreContext);
-
-  if (!isCalendarStore<TMeta>(store)) {
-    throw new Error("useCalendarStore must be used within a CalendarProvider");
-  }
-
-  return store;
-};
-
 /**
  * Internal hook that returns either selected state (with fine-grained reactivity via Zustand)
  * or the full calendar state.
