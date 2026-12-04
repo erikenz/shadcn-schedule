@@ -29,7 +29,16 @@ shadcn-schedule/
 ## Prerequisites
 
 - **Node.js**: `>= 20.0.0` (LTS recommended)
-- **pnpm**: `>= 9.0.0` (uses `pnpm@12.18.0` exact)
+- **pnpm**: `>= 9.0.0` (uses `pnpm@12.26.0` exact)
+
+---
+
+## Dependency Versioning
+
+- **`dependencies` (what consumers install)** use caret ranges. Ranges let a consumer's own copy of `lucide-react`, `@base-ui/react`, `zustand`, etc. dedupe against ours instead of nesting a duplicate, and let patch or security fixes reach them without waiting for a release here.
+- **`react` and `react-dom`** are peer dependencies and must never be direct dependencies.
+- **`devDependencies`** are pinned exactly. Tools like `oxfmt` change formatting between releases, so upgrades stay deliberate and reviewable.
+- **`overrides`** in `pnpm-workspace.yaml` are a last resort: only for a transitive advisory with no upstream fix yet, and scoped to the shortest possible path (`pkg>dep`). Drop them once the parent package catches up.
 
 ---
 
