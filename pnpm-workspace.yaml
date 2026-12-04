@@ -4,3 +4,16 @@ packages:
 
 allowBuilds:
   esbuild: true
+
+overrides:
+  "@typescript-eslint/typescript-estree>minimatch": "^11.0.8"
+
+minimumReleaseAgeExclude:
+  - "@storybook/addon-a11y@11.0.2"
+  - "@storybook/addon-docs@11.0.2"
+  - "@storybook/addon-themes@11.0.2"
+  - "@storybook/builder-vite@11.0.2"
+  - "@storybook/react-vite@11.0.2"
+  - "@storybook/react@11.0.2"
+  - lucide-react@1.87.0
+  - storybook@11.0.2
