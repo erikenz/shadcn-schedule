@@ -69,10 +69,18 @@ export type DateTimeInput =
   | Temporal.ZonedDateTime
   | undefined;
 
-/** Already a ZonedDateTime (of the Temporal implementation this package uses). */
+/**
+ * Already a ZonedDateTime. Duck-typed instead of `instanceof` so values built
+ * by native Temporal or by a consumer's own temporal-polyfill copy pass
+ * through too (two copies of the polyfill are not the same class).
+ */
 const isZonedDateTime = (
   value: DateTimeInput
-): value is Temporal.ZonedDateTime => value instanceof Temporal.ZonedDateTime;
+): value is Temporal.ZonedDateTime =>
+  typeof value === "object" &&
+  value !== null &&
+  "toInstant" in value &&
+  typeof value.toInstant === "function";
 
 /** Epoch-milliseconds input (dayjs' numeric timestamps). */
 const isEpochMilliseconds = (value: DateTimeInput): value is number =>
