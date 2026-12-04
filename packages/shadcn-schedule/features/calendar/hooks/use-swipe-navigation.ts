@@ -110,9 +110,11 @@ export const useSwipeNavigation = ({
     (e: React.PointerEvent) => {
       const { current: startPointer } = startPointerRef;
 
-      if (
-        !(enabled && startPointer && startPointer.pointerId === e.pointerId)
-      ) {
+      if (!(
+        enabled &&
+        startPointer &&
+        startPointer.pointerId === e.pointerId
+      )) {
         return;
       }
 
