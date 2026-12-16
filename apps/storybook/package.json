@@ -14,7 +14,7 @@
     "shadcn-schedule": "workspace:*"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-a11y": "11.0.5",
     "@storybook/addon-docs": "11.0.2",
     "@storybook/addon-themes": "11.0.2",
     "@storybook/react": "11.0.2",
