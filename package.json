@@ -31,7 +31,7 @@
     "oxlint-tsgolint": "7.0.2009",
     "react-doctor": "0.9.23",
     "semver": "^7.8.6",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "turbo": "2.11.13",
     "typescript": "7.0.2",
     "ultracite": "8.3.2"
