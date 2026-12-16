@@ -127,7 +127,7 @@
     "eslint-plugin-sonarjs": "4.2.3",
     "jsdom": "31.0.1",
     "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "oxlint": "1.97.0",
     "oxlint-plugin-react-doctor": "0.9.23",
     "oxlint-tsgolint": "7.0.2009",
     "react": "19.3.1",
